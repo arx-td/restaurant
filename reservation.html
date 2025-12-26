@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - La Brasa Meat Resto</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 60 50" fill="currentColor">
+                        <path d="M30 45 C30 45 5 25 5 15 C5 5 15 0 20 5 C25 10 30 20 30 20 C30 20 35 10 40 5 C45 0 55 5 55 15 C55 25 30 45 30 45Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M30 20 L30 45" stroke="currentColor" stroke-width="2"/>
+                        <path d="M25 30 L35 30" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">LA BRASA</span>
+                    <span class="logo-tagline">MEAT RESTO</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ACCEUIL</a>
+                <a href="menu.html" class="nav-link">MENU</a>
+                <a href="event-rooms.html" class="nav-link">SALE D'ÉVÉNEMENT</a>
+                <a href="reservation.html" class="nav-link active">RÉSERVATION</a>
+                <a href="about.html" class="nav-link">A PROPROS</a>
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="nav-link">ACCEUIL</a>
+        <a href="menu.html" class="nav-link">MENU</a>
+        <a href="event-rooms.html" class="nav-link">SALE D'ÉVÉNEMENT</a>
+        <a href="reservation.html" class="nav-link active">RÉSERVATION</a>
+        <a href="about.html" class="nav-link">A PROPROS</a>
+        <a href="contact.html" class="nav-link">CONTACT</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="reservation-section">
+            <div class="reservation-container">
+                <div class="reservation-image"></div>
+                
+                <div class="reservation-content">
+                    <h1 class="reservation-title">UN MOMENT D'EXCEPTION<br>VOUS ATTEND</h1>
+                    
+                    <form class="reservation-form" id="reservationForm">
+                        <div class="form-group">
+                            <label for="guests">NOMBRE DE PERSONNES</label>
+                            <select id="guests" name="guests" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="1">1 personne</option>
+                                <option value="2">2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5 personnes</option>
+                                <option value="6">6 personnes</option>
+                                <option value="7">7 personnes</option>
+                                <option value="8">8 personnes</option>
+                                <option value="9">9 personnes</option>
+                                <option value="10">10 personnes</option>
+                                <option value="11">11 personnes</option>
+                                <option value="12">12 personnes</option>
+                                <option value="13">13 personnes</option>
+                                <option value="14">14 personnes</option>
+                                <option value="15">15+ personnes (nous contacter)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">DATE</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">HEURE</label>
+                            <select id="time" name="time" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                                <option value="20:30">20:30</option>
+                                <option value="21:00">21:00</option>
+                                <option value="21:30">21:30</option>
+                                <option value="22:00">22:00</option>
+                                <option value="22:30">22:30</option>
+                                <option value="23:00">23:00</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="comment">COMMENTAIRE</label>
+                            <textarea id="comment" name="comment" placeholder="Allergies, préférences, occasion spéciale..."></textarea>
+                        </div>
+                        
+                        <div class="deposit-info">
+                            <p>*UN ACOMPTE DE 10 € PAR PERSONNE EST DEMANDÉ LORS DE LA RÉSERVATION. IL SERA DÉDUIT DE L'ADDITION.</p>
+                            <p>EN CAS DE NON-PRÉSENTATION, L'ACOMPTE SERA CONSERVÉ.</p>
+                        </div>
+                        
+                        <div class="deposit-calculation" id="depositCalculation" style="display: none;">
+                            <p>Acompte à payer:</p>
+                            <p class="amount" id="depositAmount">0 €</p>
+                            <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">(<span id="guestCount">0</span> personne(s) × 10€)</p>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">RÉSERVER ET PAYER L'ACOMPTE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 60 50" fill="currentColor">
+                        <path d="M30 45 C30 45 5 25 5 15 C5 5 15 0 20 5 C25 10 30 20 30 20 C30 20 35 10 40 5 C45 0 55 5 55 15 C55 25 30 45 30 45Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M30 20 L30 45" stroke="currentColor" stroke-width="2"/>
+                        <path d="M25 30 L35 30" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">LA BRASA</span>
+                    <span class="logo-tagline">MEAT RESTO</span>
+                </div>
+                <div class="footer-tva">
+                    <span>TVA</span>
+                    <span>BE1008793664</span>
+                </div>
+            </div>
+            
+            <div class="footer-nav">
+                <div class="footer-nav-column">
+                    <a href="index.html">ACCEUIL</a>
+                    <a href="menu.html">MENU</a>
+                    <a href="event-rooms.html">SALE D'ÉVÉNEMENT</a>
+                </div>
+                <div class="footer-nav-column">
+                    <a href="reservation.html">RÉSERVATION</a>
+                    <a href="about.html">A PROPROS</a>
+                    <a href="contact.html">CONTACT</a>
+                </div>
+            </div>
+            
+            <div class="footer-social">
+                <h4>RÉSAUX /INFOS</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Google Maps">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon google-reviews" aria-label="Google Reviews">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Deposit Calculator
+        const guestsSelect = document.getElementById('guests');
+        const depositCalculation = document.getElementById('depositCalculation');
+        const depositAmount = document.getElementById('depositAmount');
+        const guestCount = document.getElementById('guestCount');
+        const DEPOSIT_PER_PERSON = 10;
+
+        guestsSelect.addEventListener('change', function() {
+            const guests = parseInt(this.value) || 0;
+            
+            if (guests > 0 && guests < 15) {
+                const total = guests * DEPOSIT_PER_PERSON;
+                depositAmount.textContent = total + ' €';
+                guestCount.textContent = guests;
+                depositCalculation.style.display = 'block';
+            } else if (guests >= 15) {
+                depositAmount.textContent = 'Nous contacter';
+                guestCount.textContent = '15+';
+                depositCalculation.style.display = 'block';
+            } else {
+                depositCalculation.style.display = 'none';
+            }
+        });
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Form submission
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const guests = document.getElementById('guests').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            if (guests && date && time) {
+                const total = parseInt(guests) * DEPOSIT_PER_PERSON;
+                alert(`Réservation en cours...\n\nDétails:\n- ${guests} personne(s)\n- Date: ${date}\n- Heure: ${time}\n- Acompte: ${total}€\n\n(Redirection vers le paiement...)`);
+                // Here you would integrate with Stripe/PayPal
+            }
+        });
+    </script>
+</body>
+</html>
